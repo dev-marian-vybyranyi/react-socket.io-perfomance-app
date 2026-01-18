@@ -1,16 +1,17 @@
-const os = require('os');
-const io = require('socket.io-client');
+const os = require("os");
+const io = require("socket.io-client");
+require("dotenv").config();
 
 const options = {
   auth: {
-    token: '239rfaiskdfvq243EGa4q3wefsdad',
+    token: process.env.AUTH_TOKEN,
   },
 };
 
-const socket = io('http://127.0.0.1:3000', options);
+const socket = io(process.env.SERVER_URL, options);
 
-socket.on('connect', () => {
-  console.log('We connected to the server');
+socket.on("connect", () => {
+  console.log("We connected to the server");
 
   const nI = os.networkInterfaces();
   let macA;
@@ -25,10 +26,10 @@ socket.on('connect', () => {
   const perfDataInterval = setInterval(async () => {
     const perfData = await performanceLoadData();
     perfData.macA = macA;
-    socket.emit('perfData', perfData);
+    socket.emit("perfData", perfData);
   }, 1000);
 
-  socket.on('disconnect', () => {
+  socket.on("disconnect", () => {
     clearInterval(perfDataInterval);
   });
 });

@@ -1,9 +1,9 @@
-import io from 'socket.io-client';
+import io from "socket.io-client";
 
 const options = {
-  auth: { token: '23jrtiheriufyqwidsf' },
+  auth: { token: process.env.REACT_APP_AUTH_TOKEN },
 };
 
-const socket = io('http://localhost:3000', options);
+const socket = io(process.env.REACT_APP_SERVER_URL as string, options);
 
 export default socket;
