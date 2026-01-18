@@ -25,7 +25,7 @@ function App() {
     <Widget key={d.macA} data={d} />
   ));
 
-  return <>{widgets}</>;
+  return <div className="container">{widgets}</div>;
 }
 
 export default App;
